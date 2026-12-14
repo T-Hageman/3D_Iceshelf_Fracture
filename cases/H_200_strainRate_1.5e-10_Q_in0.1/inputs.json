@@ -1,0 +1,242 @@
+{
+    "Restart": {
+        "Restartable": false,
+        "Saveloc": "Results_Sweep/H_200_strainRate_1.5e-10_Q_in0.1/Results/Backup",
+        "SaveFrequency": 100,
+        "BackUps": 3
+    },
+    "Logs": {
+        "InfoLevel": 3
+    },
+    "mesh": {
+        "dim": 3,
+        "file": "Meshes/2.5k_200m_Mesh_dxMax25m_dxMin1.5625_c32.h5",
+        "ipcount1D": 3
+    },
+    "properties": {
+        "Ice": {
+            "SolidProperties": {
+                "Rheology": "ViscoElastic",
+                "Density": 910,
+                "Young": 5000000000.0,
+                "Poisson": 0.35,
+                "Damping": 1000000.0,
+                "A": 1e-24,
+                "n": 3.0
+            },
+            "FractureProperties": {
+                "ft": 100000.0,
+                "Gc": 50.0,
+                "kDummy": 1000000000000.0
+            }
+        },
+        "Water": {
+            "SolidProperties": {
+                "Density": 1030,
+                "Bulk": 2200000000.0
+            },
+            "FluidProperties": {
+                "Viscosity": 0.001
+            },
+            "FractureFlow": {
+                "FlowType": "Laminar",
+                "SaturationModel": "ExponentSmooth",
+                "ReferencePressure": 100000.0
+            }
+        },
+        "TimeDiscretisation": {
+            "Scheme": "Newmark",
+            "beta": 0.5625,
+            "gamma": 1.0
+        }
+    },
+    "Dofs": {
+        "DofNames": [
+            "ux",
+            "uy",
+            "uz",
+            "p"
+        ],
+        "DofStep": [
+            0,
+            0,
+            0,
+            0
+        ]
+    },
+    "nonlinSolver": {
+        "BFGS": [
+            false
+        ],
+        "BFGS_Reset": 20,
+        "max_it": 20,
+        "max_outer_it": 1,
+        "convCrit": [
+            10000000000.0,
+            10000000000.0,
+            0.001
+        ],
+        "tiny": [
+            10000000000.0,
+            10000000000.0,
+            1e-06
+        ],
+        "linesearch": true,
+        "linesearchLims": [
+            0.1,
+            1.0
+        ],
+        "LinSolver": {
+            "Type": "GMRES",
+            "IOptionIdx": [],
+            "IOptionVals": []
+        },
+        "Initialization": {
+            "Type": "InterfaceCrack",
+            "pGroup": "Front_p"
+        }
+    },
+    "TimeSolver": {
+        "dtSteps": [
+            3600.0,
+            0.01
+        ],
+        "tSteps": [
+            -1000000000.0,
+            0
+        ],
+        "ScaleMax": 1000.0,
+        "ScaleMin": 0.001,
+        "DynamicDT": true,
+        "TimeDataRefine": "FluidInterface/dL_crack",
+        "TimeDataRefineFactor": 200.0,
+        "t0": -604800.0,
+        "tmax": 7200.0,
+        "outputN": 10
+    },
+    "Visualisation": {
+        "Plots": []
+    },
+    "Outputs": {
+        "OutputMeshOnlyOnce": true,
+        "SaveFolder": "Results_Sweep/H_200_strainRate_1.5e-10_Q_in0.1/Results",
+        "ElementGroups": [
+            "Exterior_u",
+            "Front_u",
+            "Front_p"
+        ],
+        "Exterior_u": {
+            "Nodes": [
+                "ux",
+                "uy",
+                "uz"
+            ],
+            "IP": []
+        },
+        "Front_u": {
+            "Nodes": [
+                "ux",
+                "uy",
+                "uz",
+                "hCrack",
+                "broken"
+            ],
+            "IP": []
+        },
+        "Front_p": {
+            "Nodes": [
+                "p",
+                "Sw"
+            ],
+            "IP": [
+                "qx",
+                "qy"
+            ]
+        }
+    },
+    "Models": {
+        "Names": [
+            "Solid",
+            "FluidInterface",
+            "BoundaryBack",
+            "BoundarySide1",
+            "BoundarySide2",
+            "BoundaryBottom",
+            "Dummy"
+        ],
+        "Solid": {
+            "Name": "GeneralSolidModel",
+            "ElementGroup": "Interior_u",
+            "Material": "Ice",
+            "Intertia": true,
+            "Gravity": true
+        },
+        "FluidInterface": {
+            "Name": "SymFluidInterfaceModel",
+            "ElementGroup_u": "Front_u",
+            "ElementGroup_p": "Front_p",
+            "Fluid": "Water",
+            "Solid": "Ice",
+            "FractureCriterion": "SingleIP",
+            "h0": 0.0,
+            "r0": 25.0,
+            "_hOver": 5.0,
+            "Q_Top": 0.1,
+            "hBase": 176.6990291262136,
+            "rBase": 25.0
+        },
+        "BoundarySide1": {
+            "Name": "Constraints",
+            "NodeGroup": "Left_u",
+            "dofs": [
+                "uy"
+            ],
+            "values": [
+                0.0
+            ]
+        },
+        "BoundaryBack": {
+            "Name": "TimeDepConstraints",
+            "NodeGroup": "Back_u",
+            "dofs": [
+                "ux"
+            ],
+            "values": [
+                0.0
+            ],
+            "dvalues": [
+                3.75e-07
+            ]
+        },
+        "BoundarySide2": {
+            "Name": "Constraints",
+            "NodeGroup": "Right_u",
+            "dofs": [
+                "uy"
+            ],
+            "values": [
+                0.0
+            ]
+        },
+        "BoundaryBottom": {
+            "Name": "FloatingBC",
+            "ElementGroup_u": "Bottom_u",
+            "hw": 176.6990291262136,
+            "Fluid": "Water"
+        },
+        "Dummy": {
+            "Name": "ExternalForce",
+            "ElementGroup": "Exterior_u",
+            "dofs": [
+                "ux",
+                "uy",
+                "uz"
+            ],
+            "Force": [
+                0.0,
+                0.0,
+                0.0
+            ]
+        }
+    }
+}

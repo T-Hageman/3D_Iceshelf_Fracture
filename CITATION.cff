@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the associated article."
+title: "3D ice-shelf hydrofracture: code and input files"
+type: software
+license: MIT
+repository-code: "https://github.com/T-Hageman/3D_Iceshelf_Fracture"
+authors:
+  - given-names: Tim
+    family-names: Hageman
+    orcid: "https://orcid.org/0000-0001-7770-7440"
+preferred-citation:
+  type: article
+  title: "Full-depth hydro-fracture is not a sufficient criterion for unbound lateral propagation in ice-shelves"
+  authors:
+    - given-names: Tim
+      family-names: Hageman
+      orcid: "https://orcid.org/0000-0001-7770-7440"
+    - given-names: G. Hilmar
+      family-names: Gudmundsson
+      orcid: "https://orcid.org/0000-0003-4236-5369"
+  journal: EGUsphere
+  year: 2026
+  doi: 10.5194/egusphere-2026-6175

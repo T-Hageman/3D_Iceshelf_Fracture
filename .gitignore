@@ -1,0 +1,17 @@
+# Build output
+/build/
+
+# Mesh-generation packages, downloaded separately (see README)
+/dependencies/
+
+# Generated meshes, simulation output and figures
+/Meshes/
+/Results_Sweep/
+/Logs/
+/Figures/
+/paper/figure_sources/generated/
+
+# Editor and interpreter files
+/.vscode/
+*.asv
+__pycache__/
